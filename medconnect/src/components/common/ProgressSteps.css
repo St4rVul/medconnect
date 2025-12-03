@@ -1,0 +1,80 @@
+.progress-steps {
+  margin-bottom: var(--spacing-xl);
+}
+
+.progress-steps__list {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.progress-step__indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--gray-500);
+  background-color: var(--gray-200);
+  border-radius: 50%;
+  transition: all var(--transition-fast);
+}
+
+.progress-step.current .progress-step__indicator {
+  color: var(--white);
+  background-color: var(--primary);
+}
+
+.progress-step.completed .progress-step__indicator {
+  color: var(--white);
+  background-color: var(--success);
+}
+
+.progress-step__label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: var(--spacing-sm);
+  font-size: var(--font-size-sm);
+  color: var(--gray-500);
+  white-space: nowrap;
+}
+
+.progress-step.current .progress-step__label {
+  color: var(--primary);
+  font-weight: 500;
+}
+
+.progress-step.completed .progress-step__label {
+  color: var(--success);
+}
+
+.progress-step__connector {
+  width: 60px;
+  height: 2px;
+  margin: 0 var(--spacing-sm);
+  background-color: var(--gray-200);
+}
+
+.progress-step.completed .progress-step__connector {
+  background-color: var(--success);
+}
+
+@media (max-width: 480px) {
+  .progress-step__label {
+    display: none;
+  }
+  
+  .progress-step__connector {
+    width: 30px;
+  }
+}
